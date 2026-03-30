@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7bf14" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Great Sudoku" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Great Sudoku</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel">
+        <div class="game-header">
+          <div>
+            <h1>Great Sudoku</h1>
+          </div>
+          <div class="mobile-header-meta">
+            <div class="mobile-score-pill">
+              <span class="status-label">Score</span>
+              <strong id="mobile-header-score-readout">0</strong>
+            </div>
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-card">
+          <div class="difficulty-group" aria-label="Choose difficulty">
+            <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+            <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+            <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+          </div>
+
+          <div class="toolbar-actions">
+            <div class="status-card compact-status">
+              <span class="status-label">Score</span>
+              <strong id="score-readout">0</strong>
+            </div>
+            <button id="generate-btn" class="action-btn">New Puzzle</button>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <div id="sudoku-board" class="board" aria-label="Sudoku board"></div>
+        </div>
+      </section>
+
+      <aside class="control-panel">
+        <div class="control-card">
+          <div class="control-stack">
+            <button id="undo-btn" class="action-btn glyph-btn labeled-btn" aria-label="Undo">
+              <span class="glyph-mark">←</span>
+              <span class="glyph-label">Undo</span>
+            </button>
+          </div>
+
+          <div class="mode-group" aria-label="Input modes">
+            <button class="mode-btn glyph-btn labeled-btn mode-place active" data-mode="fill" aria-label="Place">
+              <span class="glyph-mark">✎</span>
+              <span class="glyph-label">Place</span>
+            </button>
+            <button class="mode-btn glyph-btn labeled-btn mode-note" data-mode="note" aria-label="Highlight Note">
+              <span class="glyph-mark">✎</span>
+              <span class="glyph-label">Note</span>
+            </button>
+            <button class="mode-btn glyph-btn labeled-btn mode-cross" data-mode="cross" aria-label="Cross Out">
+              <span class="glyph-mark">✎</span>
+              <span class="glyph-label">Cross Out</span>
+            </button>
+          </div>
+
+          <div class="legend">
+            <p><span class="legend-chip note"></span> personal note</p>
+            <p><span class="legend-chip cross"></span> crossed out</p>
+            <p><span class="legend-chip match"></span> legal target</p>
+          </div>
+        </div>
+
+        <div class="keypad-card">
+          <div id="keypad" class="keypad" aria-label="Number keypad"></div>
+        </div>
+
+        <p id="message-banner" class="message-banner">Loading puzzle bank...</p>
+      </aside>
+    </main>
+
+    <aside id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer-panel">
+        <div class="mobile-drawer-header">
+          <strong>Game Controls</strong>
+          <button id="mobile-close-btn" class="mobile-close-btn" aria-label="Close menu">×</button>
+        </div>
+
+        <div class="mobile-drawer-section">
+          <div class="mobile-status-grid">
+            <div class="status-card">
+              <span class="status-label">Score</span>
+              <strong id="mobile-score-readout">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-drawer-section">
+          <div class="difficulty-group" aria-label="Choose difficulty">
+            <button class="difficulty-btn mobile-difficulty-btn active" data-difficulty="easy">Easy</button>
+            <button class="difficulty-btn mobile-difficulty-btn" data-difficulty="medium">Medium</button>
+            <button class="difficulty-btn mobile-difficulty-btn" data-difficulty="hard">Hard</button>
+          </div>
+        </div>
+
+        <div class="mobile-drawer-section">
+          <div class="mobile-drawer-actions">
+          <button id="mobile-generate-btn" class="action-btn">New Puzzle</button>
+          <button id="mobile-reset-btn" class="action-btn muted">Reset Puzzle</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div id="celebration-overlay" class="celebration-overlay" aria-hidden="true"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

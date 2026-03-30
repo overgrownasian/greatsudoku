@@ -1,0 +1,19 @@
+{
+  "name": "Great Sudoku",
+  "short_name": "Great Sudoku",
+  "description": "A mobile-friendly Sudoku game with notes, cross-outs, and prebuilt puzzles.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5efe2",
+  "theme_color": "#f7bf14",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
