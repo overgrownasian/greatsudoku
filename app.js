@@ -483,6 +483,26 @@ function setSelectedDigit(digit) {
   render();
 }
 
+async function handleKeypadDigit(digit) {
+  if (!isMobileLayout()) {
+    setSelectedDigit(digit);
+    return;
+  }
+
+  if (state.selectedDigit === digit) {
+    state.selectedDigit = 0;
+    render();
+    return;
+  }
+
+  state.selectedDigit = digit;
+  render();
+
+  if (state.selectedCell !== null) {
+    await handleCellActionAsync(state.selectedCell);
+  }
+}
+
 function selectCell(index) {
   state.selectedCell = index;
   render();
@@ -659,7 +679,7 @@ function renderBoard() {
 
     cell.addEventListener("click", () => {
       if (isMobileLayout()) {
-        handleCellAction(index);
+        selectCell(index);
       } else {
         selectCell(index);
       }
@@ -726,9 +746,9 @@ function renderKeypad() {
     }
     button.textContent = String(digit);
     button.setAttribute("aria-label", `${digit}, placed ${placedCount} of 9`);
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
       if (placedCount < 9) {
-        setSelectedDigit(digit);
+        await handleKeypadDigit(digit);
       }
     });
     keypadEl.appendChild(button);
